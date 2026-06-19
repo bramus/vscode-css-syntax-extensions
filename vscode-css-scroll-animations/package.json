@@ -1,0 +1,24 @@
+{
+  "name": "vscode-css-scroll-animations",
+  "displayName": "CSS Scroll Animations Syntax",
+  "description": "Syntax highlighting support for CSS Scroll Animations 1 Draft (scroll-timeline, view-timeline, animation-range, etc.)",
+  "version": "1.0.0",
+  "publisher": "CSSWG",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "scopeName": "css.scroll.animations.injection",
+        "injectTo": [
+          "source.css"
+        ],
+        "path": "./syntaxes/css-scroll-animations.tmLanguage.json"
+      }
+    ]
+  }
+}

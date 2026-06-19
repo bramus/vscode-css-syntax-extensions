@@ -1,0 +1,24 @@
+{
+  "name": "vscode-css-anchor-position",
+  "displayName": "CSS Anchor Positioning Syntax",
+  "description": "Syntax highlighting support for CSS Anchor Positioning 1 Draft (anchor-name, position-area, @position-try, etc.)",
+  "version": "1.0.0",
+  "publisher": "CSSWG",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "scopeName": "css.anchor.position.injection",
+        "injectTo": [
+          "source.css"
+        ],
+        "path": "./syntaxes/css-anchor-position.tmLanguage.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "css.scroll.animations.injection",
+  "injectionSelector": "L:source.css -comment -string",
+  "patterns": [
+    {
+      "include": "#css-scroll-animations"
+    }
+  ],
+  "repository": {
+    "css-scroll-animations": {
+      "patterns": [
+        {
+          "match": "(?i)(?<![\\w-])(animation-range(-start|-end)?|animation-timeline|scroll-timeline(-axis|-name)?|timeline-scope|view-timeline(-axis|-inset|-name)?)(?![\\w-])",
+          "name": "support.type.property-name.css"
+        },
+        {
+          "match": "(?i)(?<![\\w-])(entry|entry-crossing|exit|exit-crossing|nearest|root|self)(?![\\w-])",
+          "name": "support.constant.property-value.css"
+        },
+        {
+          "begin": "(?i)(?<![\\w-])(scroll|view)(\\()",
+          "beginCaptures": {
+            "1": { "name": "support.function.misc.css" },
+            "2": { "name": "punctuation.section.function.begin.bracket.round.css" }
+          },
+          "end": "(\\))",
+          "endCaptures": {
+            "1": { "name": "punctuation.section.function.end.bracket.round.css" }
+          },
+          "patterns": [
+            { "include": "source.css" }
+          ]
+        }
+      ]
+    }
+  }
+}

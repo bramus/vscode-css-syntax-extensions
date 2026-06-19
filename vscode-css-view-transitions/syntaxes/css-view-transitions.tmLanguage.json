@@ -1,0 +1,70 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "css.view.transitions.injection",
+  "injectionSelector": "L:source.css -comment -string",
+  "patterns": [
+    {
+      "include": "#css-view-transitions"
+    }
+  ],
+  "repository": {
+    "css-view-transitions": {
+      "patterns": [
+        {
+          "match": "(?i)(?<![\\w-])(view-transition(-class|-group|-name|-scope)?)(?![\\w-])",
+          "name": "support.type.property-name.css"
+        },
+        {
+          "match": "(?i)(?<![\\w-])(navigation|types)(?![\\w-])",
+          "name": "support.type.property-name.css"
+        },
+        {
+          "match": "(?i)(?<![\\w-])(nearest)(?![\\w-])",
+          "name": "support.constant.property-value.css"
+        },
+        {
+          "begin": "(?i)(@)view-transition(?=[\\\\s\\\\n{;]|/\\\\*|$)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.keyword.css" },
+            "0": { "name": "keyword.control.at-rule.view-transition.css" }
+          },
+          "end": "(?<=})",
+          "name": "meta.at-rule.view-transition.css",
+          "patterns": [
+            { "include": "source.css" }
+          ]
+        },
+        {
+          "begin": "(?i)((:)(:)?(?:view-transition-group|view-transition-image-pair|view-transition-new|view-transition-old|active-view-transition-type))(\\()",
+          "beginCaptures": {
+            "1": { "name": "entity.other.attribute-name.pseudo-element.css" },
+            "2": { "name": "punctuation.definition.entity.css" },
+            "3": { "name": "punctuation.definition.entity.css" },
+            "4": { "name": "punctuation.section.function.begin.bracket.round.css" }
+          },
+          "end": "(\\))",
+          "endCaptures": {
+            "1": { "name": "punctuation.section.function.end.bracket.round.css" }
+          },
+          "patterns": [
+            { "include": "source.css" }
+          ]
+        },
+        {
+          "match": "(?i)(::)(view-transition(?:-group|-image-pair|-new|-old)?)(?![\\w-])",
+          "captures": {
+            "1": { "name": "punctuation.definition.entity.css" },
+            "2": { "name": "entity.other.attribute-name.pseudo-element.css" }
+          }
+        },
+        {
+          "match": "(?i)(:)(active-view-transition)(?![\\w-])",
+          "captures": {
+            "1": { "name": "punctuation.definition.entity.css" },
+            "2": { "name": "entity.other.attribute-name.pseudo-class.css" }
+          }
+        }
+      ]
+    }
+  }
+}

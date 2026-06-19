@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "css.animation.triggers.injection",
+  "injectionSelector": "L:source.css -comment -string",
+  "patterns": [
+    {
+      "include": "#css-animation-triggers"
+    }
+  ],
+  "repository": {
+    "css-animation-triggers": {
+      "patterns": [
+        {
+          "match": "(?i)(?<![\\w-])(animation-trigger|event-trigger(-name|-source)?|timeline-trigger(-name|-source|-activation-range(-start|-end)?|-active-range(-start|-end)?)?|trigger-scope)(?![\\w-])",
+          "name": "support.type.property-name.css"
+        },
+        {
+          "match": "(?i)(?<![\\w-])(activate|interest|play-once|play-forwards|play-backwards|pause|replay)(?![\\w-])",
+          "name": "support.constant.property-value.css"
+        },
+        {
+          "begin": "(?i)(?<![\\w-])(keypress)(\\()",
+          "beginCaptures": {
+            "1": { "name": "support.function.misc.css" },
+            "2": { "name": "punctuation.section.function.begin.bracket.round.css" }
+          },
+          "end": "(\\))",
+          "endCaptures": {
+            "1": { "name": "punctuation.section.function.end.bracket.round.css" }
+          },
+          "patterns": [
+            { "include": "source.css" }
+          ]
+        }
+      ]
+    }
+  }
+}

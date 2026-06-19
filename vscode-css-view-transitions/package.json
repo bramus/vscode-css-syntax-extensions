@@ -1,0 +1,24 @@
+{
+  "name": "vscode-css-view-transitions",
+  "displayName": "CSS View Transitions Syntax",
+  "description": "Syntax highlighting support for CSS View Transitions 1 & 2 Drafts (view-transition-name, view-transition-group, @view-transition, active-view-transition, etc.)",
+  "version": "1.0.0",
+  "publisher": "CSSWG",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "scopeName": "css.view.transitions.injection",
+        "injectTo": [
+          "source.css"
+        ],
+        "path": "./syntaxes/css-view-transitions.tmLanguage.json"
+      }
+    ]
+  }
+}

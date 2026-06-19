@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "css.navigation.injection",
+  "injectionSelector": "L:source.css -comment -string",
+  "patterns": [
+    {
+      "include": "#css-navigation"
+    }
+  ],
+  "repository": {
+    "css-navigation": {
+      "patterns": [
+        {
+          "match": "(?i)(@)(route|navigation)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.keyword.css" },
+            "2": { "name": "keyword.control.at-rule.$2.css" }
+          }
+        },
+        {
+          "begin": "(?i)(?<![\\w-])(url-pattern|navigation)(\\()",
+          "beginCaptures": {
+            "1": { "name": "support.function.$1.css" },
+            "2": { "name": "punctuation.section.function.begin.bracket.round.css" }
+          },
+          "end": "(\\))",
+          "endCaptures": {
+            "1": { "name": "punctuation.section.function.end.bracket.round.css" }
+          },
+          "patterns": [
+            { "include": "source.css" }
+          ]
+        },
+        {
+          "begin": "(?i)(:)(link-to|active-navigation)(\\()",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.entity.css" },
+            "2": { "name": "entity.other.attribute-name.pseudo-class.css" },
+            "3": { "name": "punctuation.section.function.begin.bracket.round.css" }
+          },
+          "end": "(\\))",
+          "endCaptures": {
+            "1": { "name": "punctuation.section.function.end.bracket.round.css" }
+          },
+          "patterns": [
+            { "include": "source.css" }
+          ]
+        },
+        {
+          "match": "(?i)(:)(trigger-link)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.entity.css" },
+            "2": { "name": "entity.other.attribute-name.pseudo-class.css" }
+          }
+        }
+      ]
+    }
+  }
+}

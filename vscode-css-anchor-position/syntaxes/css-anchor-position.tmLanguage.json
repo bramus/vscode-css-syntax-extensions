@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "css.anchor.position.injection",
+  "injectionSelector": "L:source.css -comment -string",
+  "patterns": [
+    {
+      "include": "#css-anchor-position"
+    }
+  ],
+  "repository": {
+    "css-anchor-position": {
+      "patterns": [
+        {
+          "match": "(?i)(?<![\\w-])(anchor-name|anchor-scope|position-anchor|position-area|position-try(-fallbacks|-order)?|position-visibility)(?![\\w-])",
+          "name": "support.type.property-name.css"
+        },
+        {
+          "match": "(?i)(?<![\\w-])(anchor-center|anchor-size|anchors-visible|anchor-valid|anchor-visible|flip-block|flip-inline|flip-start|flip-x|flip-y|most-block-size|most-height|most-inline-size|most-width|no-overflow|span-all|span-block-end|span-block-start|span-bottom|span-end|span-inline-end|span-inline-start|span-left|span-right|span-self-block-end|span-self-block-start|span-self-end|span-self-inline-end|span-self-inline-start|span-self-start|span-self-x-end|span-self-x-start|span-self-y-end|span-self-y-start|span-start|span-top|span-x-end|span-x-start|span-y-end|span-y-start)(?![\\w-])",
+          "name": "support.constant.property-value.css"
+        },
+        {
+          "begin": "(?i)(@)position-try(?=[\\\\s\\\\n{;]|/\\\\*$)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.keyword.css" },
+            "0": { "name": "keyword.control.at-rule.position-try.css" }
+          },
+          "end": "(?<=})",
+          "name": "meta.at-rule.position-try.css",
+          "patterns": [
+            { "include": "source.css" }
+          ]
+        },
+        {
+          "begin": "(?i)(?<![\\w-])(anchor|anchor-size)(\\()",
+          "beginCaptures": {
+            "1": { "name": "support.function.misc.css" },
+            "2": { "name": "punctuation.section.function.begin.bracket.round.css" }
+          },
+          "end": "(\\))",
+          "endCaptures": {
+            "1": { "name": "punctuation.section.function.end.bracket.round.css" }
+          },
+          "patterns": [
+            { "include": "source.css" }
+          ]
+        }
+      ]
+    }
+  }
+}
